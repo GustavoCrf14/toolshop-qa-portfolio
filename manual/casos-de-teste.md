@@ -1,39 +1,39 @@
 # Casos de teste manuais
 
-**Sistema:** Practice Software Testing (Toolshop) — https://practicesoftwaretesting.com
-**Versão do sistema:** v2.5 (build 2026-12-14), conforme rodapé da aplicação
-**Escopo:** cadastro, login, busca e carrinho
-**Ambiente:** Chrome: 158.0.8127.108 (Versão oficial) 64 bits, desktop, Windows
-**Legenda de status:** Não executado | Passou | Falhou | Pendente (falta evidência)
+- **Sistema:** Practice Software Testing (Toolshop) — https://practicesoftwaretesting.com
+- **Versão do sistema:** v2.5 (build 2026-12-14), conforme rodapé da aplicação
+- **Escopo:** cadastro, login, busca e carrinho
+- **Ambiente:** Chrome 158.0.8127.108 (versão oficial, 64 bits), desktop, Windows
+- **Legenda de status:** Não executado | Passou | Falhou | Pendente (falta evidência)
 
 > Evidências em `manual/evidencias/`. Este documento usa o site normal como referência. Os defeitos encontrados na versão com bugs estão em [relatorios-de-bug.md](relatorios-de-bug.md).
 
 ## Resumo
 
-| ID   | Funcionalidade | Cenário                                      | Tipo     | Prioridade | Status        |
-| ---- | -------------- | -------------------------------------------- | -------- | ---------- | ------------- |
-| CT01 | Cadastro       | Cadastro com dados válidos                   | Positivo | Alta       | Passou        |
-| CT02 | Cadastro       | Cadastro com e-mail já existente             | Negativo | Alta       | Passou        |
-| CT03 | Cadastro       | Cadastro com campos obrigatórios vazios      | Negativo | Média      | Passou        |
-| CT04 | Login          | Login com credenciais válidas                | Positivo | Alta       | Passou        |
-| CT05 | Login          | Login com senha incorreta                    | Negativo | Alta       | Não executado |
-| CT06 | Login          | Login com e-mail não cadastrado              | Negativo | Média      | Passou        |
-| CT07 | Busca          | Buscar produto pelo nome                     | Positivo | Média      | Não executado |
-| CT08 | Carrinho       | Adicionar produto ao carrinho                | Positivo | Alta       | Não executado |
-| CT09 | Carrinho       | Remover produto do carrinho                  | Positivo | Média      | Não executado |
-| CT10 | Carrinho       | Alterar quantidade de um produto no carrinho | Positivo | Média      | Não executado |
+| ID | Funcionalidade | Cenário | Tipo | Prioridade | Status |
+|---|---|---|---|---|---|
+| CT01 | Cadastro | Cadastro com dados válidos | Positivo | Alta | Passou |
+| CT02 | Cadastro | Cadastro com e-mail já existente | Negativo | Alta | Passou |
+| CT03 | Cadastro | Cadastro com campos obrigatórios vazios | Negativo | Média | Passou |
+| CT04 | Login | Login com credenciais válidas | Positivo | Alta | Passou |
+| CT05 | Login | Login com senha incorreta | Negativo | Alta | Não executado |
+| CT06 | Login | Login com e-mail não cadastrado | Negativo | Média | Passou |
+| CT07 | Busca | Buscar produto pelo nome | Positivo | Média | Não executado |
+| CT08 | Carrinho | Adicionar produto ao carrinho | Positivo | Alta | Não executado |
+| CT09 | Carrinho | Remover produto do carrinho | Positivo | Média | Não executado |
+| CT10 | Carrinho | Alterar quantidade de um produto no carrinho | Positivo | Média | Não executado |
 
 ## Dados de teste
 
-| Dado                             | Valor                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------ |
-| Usuário cadastrado no CT01       | `pedro.teste@example.com`                                                                  |
-| Senha do usuário                 | A definida no CT01 (não registrar neste documento)                                         |
-| Usuário para CT02 e CT05         | `ana.teste01@example.com`                                                                  |
-| E-mail não cadastrado (CT06)     | `jorge.teste@example.com`                                                                  |
-| Regras de senha do formulário    | Mínimo de 8 caracteres, maiúscula e minúscula, número e símbolo                            |
-| Atenção com a senha              | O site recusa senhas que apareceram em vazamentos de dados. Use uma senha forte e incomum. |
-| Telefone e demais dados pessoais | Fictícios                                                                                  |
+| Dado | Valor |
+|---|---|
+| Usuário cadastrado no CT01 | `pedro.teste@example.com` |
+| Senha do usuário | A definida no CT01 (não registrar neste documento) |
+| Usuário para CT02 e CT05 | `ana.teste01@example.com` |
+| E-mail não cadastrado (CT06) | `jorge.teste@example.com` |
+| Regras de senha do formulário | Mínimo de 8 caracteres, maiúscula e minúscula, número e símbolo |
+| Atenção com a senha | O site recusa senhas que apareceram em vazamentos de dados. Use uma senha forte e incomum. |
+| Telefone e demais dados pessoais | Fictícios |
 
 ## Campos do formulário de cadastro
 
@@ -55,8 +55,28 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 - **Resultado esperado:** Conta criada com sucesso e usuário direcionado para a tela de login.
 - **Resultado obtido:** A primeira tentativa, com a senha `12345Teste#`, foi recusada com a mensagem de que a senha apareceu em um vazamento de dados e que é preciso escolher outra. Com uma senha diferente, o cadastro foi aceito. A conta foi criada, o que foi confirmado pelo login no CT04.
 - **Observação:** O print do redirecionamento para a tela de login logo após o cadastro não foi capturado.
-- **Evidências:** `CT01-01-formulario-vazio-topo.png`, `CT01-02-formulario-vazio-senha-regras.png`, `CT01-03-dados-preenchidos-senha-oculta.png`, `CT01-04-senha-vazada-erro.png`
 - **Status:** Passou
+
+<details>
+<summary>Evidências (4 prints)</summary>
+
+**Formulário de cadastro vazio (topo)**
+
+<img src="evidencias/CT01-01-formulario-vazio-topo.png" width="700" alt="Formulário de cadastro vazio (topo)">
+
+**Formulário vazio: campo de senha e regras**
+
+<img src="evidencias/CT01-02-formulario-vazio-senha-regras.png" width="700" alt="Formulário vazio: campo de senha e regras">
+
+**Dados preenchidos, senha oculta**
+
+<img src="evidencias/CT01-03-dados-preenchidos-senha-oculta.png" width="700" alt="Dados preenchidos, senha oculta">
+
+**Senha recusada por constar em vazamento de dados**
+
+<img src="evidencias/CT01-04-senha-vazada-erro.png" width="700" alt="Senha recusada por constar em vazamento de dados">
+
+</details>
 
 ## CT02 — Cadastro com e-mail já existente
 
@@ -70,8 +90,24 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 - **Resultado esperado:** O sistema não cria a conta e exibe mensagem informando que o e-mail já está em uso.
 - **Resultado obtido:** O cadastro foi recusado e a mensagem "A customer with this email address already exists." apareceu abaixo do botão **Register**.
 - **Observação:** Em uma execução anterior (conta criada no dia anterior, com duas janelas do mesmo navegador), o cadastro com e-mail repetido pareceu ter sido aceito. Isso não se repetiu no teste controlado e ficou registrado como investigação sem bug confirmado (INV-001 em [relatorios-de-bug.md](relatorios-de-bug.md)).
-- **Evidências:** `CT02-01-conta-ana-criada.png`, `CT02-02-cadastro-bia-topo.png`, `CT02-03-erro-email-ja-existe.png`
 - **Status:** Passou
+
+<details>
+<summary>Evidências (3 prints)</summary>
+
+**Conta da Ana criada (perfil)**
+
+<img src="evidencias/CT02-01-conta-ana-criada.png" width="700" alt="Conta da Ana criada (perfil)">
+
+**Novo cadastro (Bia Lima) com o e-mail da Ana**
+
+<img src="evidencias/CT02-02-cadastro-bia-topo.png" width="700" alt="Novo cadastro (Bia Lima) com o e-mail da Ana">
+
+**Mensagem: e-mail já existe**
+
+<img src="evidencias/CT02-03-erro-email-ja-existe.png" width="700" alt="Mensagem: e-mail já existe">
+
+</details>
 
 ## CT03 — Cadastro com campos obrigatórios vazios
 
@@ -84,8 +120,24 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 - **Resultado esperado:** O cadastro não é enviado e cada campo obrigatório exibe mensagem de validação.
 - **Resultado obtido:** O cadastro não foi enviado. Todos os campos obrigatórios ficaram com borda vermelha e exibiram mensagem: First name, Last name, Date of Birth (duas mensagens: formato inválido e campo obrigatório), Country, Postcode, House number, Street, City, State, Phone, Email e Password. O campo Password exibiu três mensagens: obrigatória, mínimo de 6 caracteres e "caracteres inválidos".
 - **Observação:** A mensagem de senha fala em mínimo de **6** caracteres, mas a lista de regras logo acima do campo exige **8**. Falta confirmar o comportamento real com uma senha de 6 ou 7 caracteres (ver "Pontos a investigar").
-- **Evidências:** `CT03-01-erros-topo.png`, `CT03-02-erros-meio.png`, `CT03-03-erros-senha.png`
 - **Status:** Passou
+
+<details>
+<summary>Evidências (3 prints)</summary>
+
+**Erros de validação (topo do formulário)**
+
+<img src="evidencias/CT03-01-erros-topo.png" width="700" alt="Erros de validação (topo do formulário)">
+
+**Erros de validação (endereço e telefone)**
+
+<img src="evidencias/CT03-02-erros-meio.png" width="700" alt="Erros de validação (endereço e telefone)">
+
+**Erros de validação (e-mail e senha)**
+
+<img src="evidencias/CT03-03-erros-senha.png" width="700" alt="Erros de validação (e-mail e senha)">
+
+</details>
 
 ## CT04 — Login com credenciais válidas
 
@@ -98,8 +150,24 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 - **Resultado esperado:** Login realizado e usuário direcionado para a área da conta, com o nome exibido no menu.
 - **Resultado obtido:** Login realizado. O usuário foi levado para a página **My account** (`/account`) e o menu superior exibe o nome "Pedro Henrique".
 - **Comparação:** Na versão com bugs, o mesmo menu exibe "User Data not found" (BUG-003).
-- **Evidências:** `CT04-01-tela-login-vazia.png`, `CT04-02-login-preenchido.png`, `CT04-03-conta-apos-login.png`
 - **Status:** Passou
+
+<details>
+<summary>Evidências (3 prints)</summary>
+
+**Tela de login vazia**
+
+<img src="evidencias/CT04-01-tela-login-vazia.png" width="700" alt="Tela de login vazia">
+
+**Login preenchido**
+
+<img src="evidencias/CT04-02-login-preenchido.png" width="700" alt="Login preenchido">
+
+**Página My account após o login**
+
+<img src="evidencias/CT04-03-conta-apos-login.png" width="700" alt="Página My account após o login">
+
+</details>
 
 ## CT05 — Login com senha incorreta
 
@@ -123,8 +191,20 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
   3. Clicar em **Login**.
 - **Resultado esperado:** O login é recusado e é exibida mensagem de credenciais inválidas.
 - **Resultado obtido:** O login foi recusado e o usuário continuou na tela de login, com a mensagem "Invalid email or password". A mensagem é genérica e não revela se o e-mail existe ou não, o que é uma boa prática de segurança.
-- **Evidências:** `CT06-01-login-preenchido.png`, `CT06-02-erro-credenciais-invalidas.png`
 - **Status:** Passou
+
+<details>
+<summary>Evidências (2 prints)</summary>
+
+**Login com e-mail não cadastrado**
+
+<img src="evidencias/CT06-01-login-preenchido.png" width="700" alt="Login com e-mail não cadastrado">
+
+**Mensagem: Invalid email or password**
+
+<img src="evidencias/CT06-02-erro-credenciais-invalidas.png" width="700" alt="Mensagem: Invalid email or password">
+
+</details>
 
 ## CT07 — Buscar produto pelo nome
 

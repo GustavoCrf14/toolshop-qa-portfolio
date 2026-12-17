@@ -2,35 +2,35 @@
 
 Defeitos encontrados durante a exploração do Toolshop.
 
-**Ambiente:** with-bugs.practicesoftwaretesting.com | Chrome: 158.0.8127.108 (Versão oficial) 64 bits | Windows
-**Data da exploração:** 16/12/2026
+- **Ambiente:** with-bugs.practicesoftwaretesting.com | Chrome 158.0.8127.108 (versão oficial, 64 bits) | Windows
+- **Data da exploração:** 16/12/2026
 
 ## Resumo
 
-| ID      | Título                                                                     | Severidade | Status |
-| ------- | -------------------------------------------------------------------------- | ---------- | ------ |
-| BUG-001 | Nome e sobrenome aparecem invertidos no perfil após o cadastro             | Alta       | Aberto |
-| BUG-002 | Cidade informada no cadastro aparece como "City not found" no perfil       | Média      | Aberto |
-| BUG-003 | Menu superior exibe "User Data not found" em vez do nome do usuário logado | Média      | Aberto |
-| BUG-004 | Rótulos "Country" e "State" estão trocados no formulário de cadastro       | Média      | Aberto |
+| ID | Título | Severidade | Status |
+|---|---|---|---|
+| BUG-001 | Nome e sobrenome aparecem invertidos no perfil após o cadastro | Alta | Aberto |
+| BUG-002 | Cidade informada no cadastro aparece como "City not found" no perfil | Média | Aberto |
+| BUG-003 | Menu superior exibe "User Data not found" em vez do nome do usuário logado | Média | Aberto |
+| BUG-004 | Rótulos "Country" e "State" estão trocados no formulário de cadastro | Média | Aberto |
 
 Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadastros distintos).
 
 ## Dados usados no cadastro (BUG-001 a BUG-004)
 
-| Campo                            | Cadastro 1                      | Cadastro 2                       |
-| -------------------------------- | ------------------------------- | -------------------------------- |
-| First name                       | Yasmin                          | Yasmin                           |
-| Last name                        | Valentina                       | Valentina                        |
-| Date of birth                    | 2001-10-12                      | 2001-10-12                       |
-| Address                          | Praça Cinco de Novembro 405     | Praça Cinco de Novembro 405      |
-| Postcode                         | 36900-970                       | 36900-970                        |
-| City                             | Manhuaçu                        | Manhuacu (sem acento)            |
-| Campo rotulado "Country" (texto) | Centro                          | Centro                           |
-| Campo rotulado "State" (lista)   | Brazil                          | Brazil                           |
-| Phone                            | 3339706564                      | 3339706564                       |
-| E-mail                           | yasmin.valentina793@example.com | yasmin.valentina7933@example.com |
-| Password                         | (senha de teste)                | (senha de teste)                 |
+| Campo | Cadastro 1 | Cadastro 2 |
+|---|---|---|
+| First name | Yasmin | Yasmin |
+| Last name | Valentina | Valentina |
+| Date of birth | 2001-10-12 | 2001-10-12 |
+| Address | Praça Cinco de Novembro 405 | Praça Cinco de Novembro 405 |
+| Postcode | 36900-970 | 36900-970 |
+| City | Manhuaçu | Manhuacu (sem acento) |
+| Campo rotulado "Country" (texto) | Centro | Centro |
+| Campo rotulado "State" (lista) | Brazil | Brazil |
+| Phone | 3339706564 | 3339706564 |
+| E-mail | yasmin.valentina793@example.com | yasmin.valentina7933@example.com |
+| Password | (senha de teste) | (senha de teste) |
 
 ---
 
@@ -49,9 +49,28 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Resultado atual:** **First Name** exibe "Valentina" e **Last Name** exibe "Yasmin".
 - **Resultado esperado:** **First Name** = "Yasmin" e **Last Name** = "Valentina", como informado no cadastro.
 - **Comparação:** No site normal, o perfil da conta "Ana Clara" exibe nome e sobrenome na ordem cadastrada (`evidencias/CT02-01-conta-ana-criada.png`).
-- **Evidência:**
-  - Conta 1: `evidencias/BUG-001-conta1-dados-informados.png` (dados informados) e `evidencias/BUG-001-conta1-perfil.png` (perfil)
-  - Conta 2: `evidencias/BUG-001-nome-sobrenome-invertidos.png` (perfil)
+- **Evidência:** prints abaixo.
+
+<details>
+<summary>Evidências (4 prints)</summary>
+
+**Conta 1: dados informados no cadastro**
+
+<img src="evidencias/BUG-001-conta1-dados-informados.png" width="700" alt="Conta 1: dados informados no cadastro">
+
+**Conta 1: perfil exibido (nome e sobrenome invertidos, City not found)**
+
+<img src="evidencias/BUG-001-conta1-perfil.png" width="700" alt="Conta 1: perfil exibido (nome e sobrenome invertidos, City not found)">
+
+**Conta 2: perfil exibido**
+
+<img src="evidencias/BUG-001-nome-sobrenome-invertidos.png" width="700" alt="Conta 2: perfil exibido">
+
+**Comparação no site normal: perfil correto**
+
+<img src="evidencias/CT02-01-conta-ana-criada.png" width="700" alt="Comparação no site normal: perfil correto">
+
+</details>
 
 ### BUG-002 — Cidade informada no cadastro aparece como "City not found" no perfil
 
@@ -67,7 +86,7 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Resultado esperado:** O campo **City** exibe a cidade informada no cadastro.
 - **Observação:** O problema ocorre tanto com "Manhuaçu" (com cedilha) quanto com "Manhuacu" (sem acento), portanto não está ligado a caracteres especiais.
 - **Comparação:** No site normal, a cidade cadastrada aparece corretamente no perfil (`evidencias/CT02-01-conta-ana-criada.png`).
-- **Evidência:** `evidencias/BUG-001-conta1-perfil.png` e `evidencias/BUG-001-nome-sobrenome-invertidos.png` (campo City nas duas contas)
+- **Evidência:** os mesmos prints de perfil do BUG-001 (campo City).
 
 ### BUG-003 — Menu superior exibe "User Data not found" em vez do nome do usuário logado
 
@@ -82,7 +101,20 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Resultado atual:** O menu exibe "User Data not found".
 - **Resultado esperado:** O menu exibe o nome do usuário logado.
 - **Comparação:** No site normal, o menu exibe o nome do usuário logado (`evidencias/CT04-03-conta-apos-login.png`).
-- **Evidência:** `evidencias/BUG-003-user-data-not-found.png` (o menu também aparece nos prints de perfil)
+- **Evidência:** prints abaixo.
+
+<details>
+<summary>Evidências (2 prints)</summary>
+
+**Menu exibindo User Data not found**
+
+<img src="evidencias/BUG-003-user-data-not-found.png" width="700" alt="Menu exibindo User Data not found">
+
+**Comparação no site normal: menu com o nome do usuário**
+
+<img src="evidencias/CT04-03-conta-apos-login.png" width="700" alt="Comparação no site normal: menu com o nome do usuário">
+
+</details>
 
 ### BUG-004 — Rótulos "Country" e "State" estão trocados no formulário de cadastro
 
@@ -96,7 +128,20 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Resultado atual:** O rótulo **Country** fica sobre um campo de texto com a dica "Your state \*", e o rótulo **State** fica sobre uma lista com a dica "Select your country \*". Ao abrir a lista rotulada **State**, ela exibe países (Bahamas, Bahrain, Brazil...). Seguindo os rótulos, o usuário digita o país no campo de estado e escolhe o estado na lista de países.
 - **Resultado esperado:** O rótulo **Country** acompanha a lista de países e o rótulo **State** acompanha o campo de texto do estado.
 - **Observação:** No perfil, os valores aparecem nos campos corretos (State = "Centro", Country = "BR"), o que indica que o erro está nos rótulos do formulário de cadastro.
-- **Evidência:** `evidencias/BUG-004-country-state-trocados.png` e `evidencias/BUG-004-lista-paises-no-campo-state.png`
+- **Evidência:** prints abaixo.
+
+<details>
+<summary>Evidências (2 prints)</summary>
+
+**Formulário com os rótulos Country e State trocados**
+
+<img src="evidencias/BUG-004-country-state-trocados.png" width="700" alt="Formulário com os rótulos Country e State trocados">
+
+**Lista rotulada State exibindo países**
+
+<img src="evidencias/BUG-004-lista-paises-no-campo-state.png" width="700" alt="Lista rotulada State exibindo países">
+
+</details>
 
 ## Investigações sem bug confirmado
 
