@@ -1,33 +1,110 @@
 # Relatórios de bug
 
-Aqui ficam os defeitos encontrados durante a exploração do sistema.
+Defeitos encontrados durante a exploração do Toolshop.
 
-**Onde explorar:** a versão com bugs do sistema — https://with-bugs.practicesoftwaretesting.com
-
-> Registre apenas defeitos que você realmente reproduziu, com print ou vídeo em `manual/evidencias/`.
+**Ambiente:** with-bugs.practicesoftwaretesting.com | Chrome (preencher a versão) | Windows
+**Data da exploração:** 16/12/2026
 
 ## Resumo
 
 | ID | Título | Severidade | Status |
 |---|---|---|---|
-| BUG-001 | _a preencher_ | _a preencher_ | Aberto |
+| BUG-001 | Nome e sobrenome aparecem invertidos no perfil após o cadastro | Alta | Aberto |
+| BUG-002 | Cidade informada no cadastro aparece como "City not found" no perfil | Média | Aberto |
+| BUG-003 | Menu superior exibe "User Data not found" em vez do nome do usuário logado | Média | Aberto |
+| BUG-004 | Rótulos "Country" e "State" estão trocados no formulário de cadastro | Média | Aberto |
+
+Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadastros distintos).
+
+## Dados usados no cadastro
+
+| Campo | Cadastro 1 | Cadastro 2 |
+|---|---|---|
+| First name | Yasmin | Yasmin |
+| Last name | Valentina | Valentina |
+| Date of birth | 2001-10-12 | 2001-10-12 |
+| Address | Praça Cinco de Novembro 405 | Praça Cinco de Novembro 405 |
+| Postcode | 36900-970 | 36900-970 |
+| City | Manhuaçu | Manhuacu (sem acento) |
+| Campo rotulado "Country" (texto) | Centro | Centro |
+| Campo rotulado "State" (lista) | Brazil | Brazil |
+| Phone | 3339706564 | 3339706564 |
+| E-mail | yasmin.valentina793@example.com | yasmin.valentina7933@example.com |
+| Password | (senha de teste) | (senha de teste) |
+
+---
+
+### BUG-001 — Nome e sobrenome aparecem invertidos no perfil após o cadastro
+
+- **Severidade:** Alta
+- **Funcionalidade:** Cadastro / Perfil
+- **Reproduzido em:** 2 de 2 cadastros
+- **Pré-condições:** Não estar logado. Usar um e-mail ainda não cadastrado.
+- **Passos para reproduzir:**
+  1. Acessar **Sign in** e clicar em **Register your account**.
+  2. Preencher o formulário com os dados da tabela acima (First name = Yasmin, Last name = Valentina).
+  3. Clicar em **Register**.
+  4. Fazer login com o e-mail e a senha cadastrados.
+  5. Acessar **My account > Profile**.
+- **Resultado atual:** **First Name** exibe "Valentina" e **Last Name** exibe "Yasmin".
+- **Resultado esperado:** **First Name** = "Yasmin" e **Last Name** = "Valentina", como informado no cadastro.
+- **Evidência:** `evidencias/BUG-001-nome-sobrenome-invertidos.png` (comparar com `CT01-03-formulario-preenchido.png`)
+
+### BUG-002 — Cidade informada no cadastro aparece como "City not found" no perfil
+
+- **Severidade:** Média
+- **Funcionalidade:** Cadastro / Perfil
+- **Reproduzido em:** 2 de 2 cadastros
+- **Pré-condições:** Mesmas do BUG-001.
+- **Passos para reproduzir:**
+  1. Realizar o cadastro informando uma cidade no campo **City** (ex.: "Manhuacu").
+  2. Fazer login.
+  3. Acessar **My account > Profile**.
+- **Resultado atual:** O campo **City** exibe "City not found".
+- **Resultado esperado:** O campo **City** exibe a cidade informada no cadastro.
+- **Observação:** O problema ocorre tanto com "Manhuaçu" (com cedilha) quanto com "Manhuacu" (sem acento), portanto não está ligado a caracteres especiais.
+- **Evidência:** `evidencias/BUG-002-cidade-nao-encontrada.png`
+
+### BUG-003 — Menu superior exibe "User Data not found" em vez do nome do usuário logado
+
+- **Severidade:** Média
+- **Funcionalidade:** Cabeçalho / Sessão do usuário
+- **Reproduzido em:** 2 de 2 cadastros
+- **Pré-condições:** Usuário cadastrado.
+- **Passos para reproduzir:**
+  1. Fazer login com o usuário cadastrado.
+  2. Observar o menu no canto superior direito na tela **My account**.
+  3. Acessar **Profile** e observar o menu novamente.
+- **Resultado atual:** O menu exibe "User Data not found".
+- **Resultado esperado:** O menu exibe o nome do usuário logado.
+- **Evidência:** `evidencias/BUG-003-user-data-not-found.png`
+
+### BUG-004 — Rótulos "Country" e "State" estão trocados no formulário de cadastro
+
+- **Severidade:** Média
+- **Funcionalidade:** Cadastro
+- **Pré-condições:** Não estar logado.
+- **Passos para reproduzir:**
+  1. Acessar **Sign in** e clicar em **Register your account**.
+  2. Observar os campos da linha "Country / State".
+  3. Clicar na lista rotulada **State**.
+- **Resultado atual:** O rótulo **Country** fica sobre um campo de texto com a dica "Your state \*", e o rótulo **State** fica sobre uma lista com a dica "Select your country \*". Ao abrir a lista rotulada **State**, ela exibe países (Bahamas, Bahrain, Brazil...). Seguindo os rótulos, o usuário digita o país no campo de estado e escolhe o estado na lista de países.
+- **Resultado esperado:** O rótulo **Country** acompanha a lista de países e o rótulo **State** acompanha o campo de texto do estado.
+- **Observação:** No perfil, os valores aparecem nos campos corretos (State = "Centro", Country = "BR"), o que indica que o erro está nos rótulos do formulário de cadastro.
+- **Evidência:** `evidencias/BUG-004-country-state-trocados.png` e `evidencias/BUG-004-lista-paises-no-campo-state.png`
 
 ---
 
 ## Modelo de relatório
 
-Copie o bloco abaixo para cada bug encontrado.
-
 ### BUG-XXX — Título curto e objetivo
 
-- **Ambiente:** with-bugs.practicesoftwaretesting.com / Chrome (versão) / Windows
 - **Severidade:** Crítica | Alta | Média | Baixa
 - **Funcionalidade:** (ex.: Carrinho)
+- **Reproduzido em:** (ex.: 2 de 2 tentativas)
 - **Pré-condições:** (ex.: usuário logado, carrinho vazio)
 - **Passos para reproduzir:**
   1. ...
-  2. ...
-  3. ...
 - **Resultado atual:** o que aconteceu
 - **Resultado esperado:** o que deveria acontecer
 - **Evidência:** `evidencias/bug-xxx.png`
