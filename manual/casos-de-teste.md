@@ -1,35 +1,43 @@
 # Casos de teste manuais
 
 **Sistema:** Practice Software Testing (Toolshop) — https://practicesoftwaretesting.com
+**Versão do sistema:** v2.5 (build 2026-12-14), conforme rodapé da aplicação
 **Escopo:** cadastro, login, busca e carrinho
-**Ambiente:** Chrome (versão atual), desktop
-**Legenda de status:** Não executado | Passou | Falhou
+**Ambiente:** Chrome: 158.0.8127.108 (Versão oficial) 64 bits, desktop, Windows
+**Legenda de status:** Não executado | Passou | Falhou | Pendente (falta evidência)
 
-> Atualize a coluna **Status** e anexe prints em `manual/evidencias/` conforme for executando.
+> Evidências em `manual/evidencias/`. Este documento usa o site normal como referência. Os defeitos encontrados na versão com bugs estão em [relatorios-de-bug.md](relatorios-de-bug.md).
 
 ## Resumo
 
-| ID | Funcionalidade | Cenário | Tipo | Prioridade | Status |
-|---|---|---|---|---|---|
-| CT01 | Cadastro | Cadastro com dados válidos | Positivo | Alta | Não executado |
-| CT02 | Cadastro | Cadastro com e-mail já existente | Negativo | Alta | Não executado |
-| CT03 | Cadastro | Cadastro com campos obrigatórios vazios | Negativo | Média | Não executado |
-| CT04 | Login | Login com credenciais válidas | Positivo | Alta | Não executado |
-| CT05 | Login | Login com senha incorreta | Negativo | Alta | Não executado |
-| CT06 | Login | Login com e-mail não cadastrado | Negativo | Média | Não executado |
-| CT07 | Busca | Buscar produto pelo nome | Positivo | Média | Não executado |
-| CT08 | Carrinho | Adicionar produto ao carrinho | Positivo | Alta | Não executado |
-| CT09 | Carrinho | Remover produto do carrinho | Positivo | Média | Não executado |
-| CT10 | Carrinho | Alterar quantidade de um produto no carrinho | Positivo | Média | Não executado |
+| ID   | Funcionalidade | Cenário                                      | Tipo     | Prioridade | Status        |
+| ---- | -------------- | -------------------------------------------- | -------- | ---------- | ------------- |
+| CT01 | Cadastro       | Cadastro com dados válidos                   | Positivo | Alta       | Passou        |
+| CT02 | Cadastro       | Cadastro com e-mail já existente             | Negativo | Alta       | Passou        |
+| CT03 | Cadastro       | Cadastro com campos obrigatórios vazios      | Negativo | Média      | Passou        |
+| CT04 | Login          | Login com credenciais válidas                | Positivo | Alta       | Passou        |
+| CT05 | Login          | Login com senha incorreta                    | Negativo | Alta       | Não executado |
+| CT06 | Login          | Login com e-mail não cadastrado              | Negativo | Média      | Passou        |
+| CT07 | Busca          | Buscar produto pelo nome                     | Positivo | Média      | Não executado |
+| CT08 | Carrinho       | Adicionar produto ao carrinho                | Positivo | Alta       | Não executado |
+| CT09 | Carrinho       | Remover produto do carrinho                  | Positivo | Média      | Não executado |
+| CT10 | Carrinho       | Alterar quantidade de um produto no carrinho | Positivo | Média      | Não executado |
 
 ## Dados de teste
 
-| Dado | Valor |
-|---|---|
-| Usuário existente | `customer@practicesoftwaretesting.com` |
-| Senha do usuário existente | `welcome01` |
-| E-mail novo (cadastro) | Use um e-mail único a cada execução, ex.: `gustavo.qa+0001@exemplo.com` |
-| Produto para busca | Um produto qualquer exibido na home (anote o nome usado) |
+| Dado                             | Valor                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------ |
+| Usuário cadastrado no CT01       | `pedro.teste@example.com`                                                                  |
+| Senha do usuário                 | A definida no CT01 (não registrar neste documento)                                         |
+| Usuário para CT02 e CT05         | `ana.teste01@example.com`                                                                  |
+| E-mail não cadastrado (CT06)     | `jorge.teste@example.com`                                                                  |
+| Regras de senha do formulário    | Mínimo de 8 caracteres, maiúscula e minúscula, número e símbolo                            |
+| Atenção com a senha              | O site recusa senhas que apareceram em vazamentos de dados. Use uma senha forte e incomum. |
+| Telefone e demais dados pessoais | Fictícios                                                                                  |
+
+## Campos do formulário de cadastro
+
+First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code, House number, Street, City, State, Phone, Email address e Password. O próprio formulário informa que, ao escolher o país e informar o código postal e o número, rua, cidade e estado podem ser preenchidos automaticamente.
 
 ---
 
@@ -38,25 +46,32 @@
 - **Prioridade:** Alta
 - **Pré-condição:** Não estar logado. Ter um e-mail que ainda não foi cadastrado.
 - **Passos:**
-  1. Acessar a página inicial.
-  2. Clicar em **Sign in** e depois em **Register your account**.
-  3. Preencher todos os campos obrigatórios com dados válidos e um e-mail novo.
-  4. Clicar em **Register**.
+  1. Acessar https://practicesoftwaretesting.com/auth/register (ou **Sign in** > **Register your account**).
+  2. Preencher First name, Last name e Date of birth.
+  3. Escolher o país em **Country** e informar Postal code e House number. Preencher Street, City e State caso não sejam preenchidos automaticamente.
+  4. Informar Phone e um e-mail novo.
+  5. Informar uma senha que atenda às regras exibidas abaixo do campo.
+  6. Clicar em **Register**.
 - **Resultado esperado:** Conta criada com sucesso e usuário direcionado para a tela de login.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** A primeira tentativa, com a senha `12345Teste#`, foi recusada com a mensagem de que a senha apareceu em um vazamento de dados e que é preciso escolher outra. Com uma senha diferente, o cadastro foi aceito. A conta foi criada, o que foi confirmado pelo login no CT04.
+- **Observação:** O print do redirecionamento para a tela de login logo após o cadastro não foi capturado.
+- **Evidências:** `CT01-01-formulario-vazio-topo.png`, `CT01-02-formulario-vazio-senha-regras.png`, `CT01-03-dados-preenchidos-senha-oculta.png`, `CT01-04-senha-vazada-erro.png`
+- **Status:** Passou
 
 ## CT02 — Cadastro com e-mail já existente
 
 - **Prioridade:** Alta
-- **Pré-condição:** Existir um usuário cadastrado com o e-mail `customer@practicesoftwaretesting.com`.
+- **Pré-condição:** Existir um usuário cadastrado com o e-mail `ana.teste01@example.com`, criado imediatamente antes do teste.
 - **Passos:**
-  1. Acessar a tela de cadastro.
-  2. Preencher todos os campos com dados válidos, usando o e-mail `customer@practicesoftwaretesting.com`.
-  3. Clicar em **Register**.
+  1. Em uma janela anônima, cadastrar o usuário "Ana Clara" com o e-mail `ana.teste01@example.com` e confirmar que o login funciona.
+  2. Sem estar logado, acessar de novo a tela de cadastro.
+  3. Preencher todos os campos com dados válidos de outra pessoa ("Bia Lima"), usando o e-mail `ana.teste01@example.com`.
+  4. Clicar em **Register**.
 - **Resultado esperado:** O sistema não cria a conta e exibe mensagem informando que o e-mail já está em uso.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** O cadastro foi recusado e a mensagem "A customer with this email address already exists." apareceu abaixo do botão **Register**.
+- **Observação:** Em uma execução anterior (conta criada no dia anterior, com duas janelas do mesmo navegador), o cadastro com e-mail repetido pareceu ter sido aceito. Isso não se repetiu no teste controlado e ficou registrado como investigação sem bug confirmado (INV-001 em [relatorios-de-bug.md](relatorios-de-bug.md)).
+- **Evidências:** `CT02-01-conta-ana-criada.png`, `CT02-02-cadastro-bia-topo.png`, `CT02-03-erro-email-ja-existe.png`
+- **Status:** Passou
 
 ## CT03 — Cadastro com campos obrigatórios vazios
 
@@ -67,28 +82,32 @@
   2. Deixar todos os campos em branco.
   3. Clicar em **Register**.
 - **Resultado esperado:** O cadastro não é enviado e cada campo obrigatório exibe mensagem de validação.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** O cadastro não foi enviado. Todos os campos obrigatórios ficaram com borda vermelha e exibiram mensagem: First name, Last name, Date of Birth (duas mensagens: formato inválido e campo obrigatório), Country, Postcode, House number, Street, City, State, Phone, Email e Password. O campo Password exibiu três mensagens: obrigatória, mínimo de 6 caracteres e "caracteres inválidos".
+- **Observação:** A mensagem de senha fala em mínimo de **6** caracteres, mas a lista de regras logo acima do campo exige **8**. Falta confirmar o comportamento real com uma senha de 6 ou 7 caracteres (ver "Pontos a investigar").
+- **Evidências:** `CT03-01-erros-topo.png`, `CT03-02-erros-meio.png`, `CT03-03-erros-senha.png`
+- **Status:** Passou
 
 ## CT04 — Login com credenciais válidas
 
 - **Prioridade:** Alta
-- **Pré-condição:** Usuário `customer@practicesoftwaretesting.com` existente. Não estar logado.
+- **Pré-condição:** Usuário `pedro.teste@example.com` cadastrado (CT01). Não estar logado.
 - **Passos:**
-  1. Acessar a tela de login (**Sign in**).
-  2. Informar e-mail `customer@practicesoftwaretesting.com` e senha `welcome01`.
+  1. Acessar https://practicesoftwaretesting.com/auth/login (**Sign in**).
+  2. Informar o e-mail `pedro.teste@example.com` e a senha cadastrada.
   3. Clicar em **Login**.
 - **Resultado esperado:** Login realizado e usuário direcionado para a área da conta, com o nome exibido no menu.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** Login realizado. O usuário foi levado para a página **My account** (`/account`) e o menu superior exibe o nome "Pedro Henrique".
+- **Comparação:** Na versão com bugs, o mesmo menu exibe "User Data not found" (BUG-003).
+- **Evidências:** `CT04-01-tela-login-vazia.png`, `CT04-02-login-preenchido.png`, `CT04-03-conta-apos-login.png`
+- **Status:** Passou
 
 ## CT05 — Login com senha incorreta
 
 - **Prioridade:** Alta
-- **Pré-condição:** Usuário `customer@practicesoftwaretesting.com` existente. Não estar logado.
+- **Pré-condição:** Usuário `ana.teste01@example.com` cadastrado (CT02). Não estar logado.
 - **Passos:**
   1. Acessar a tela de login.
-  2. Informar o e-mail `customer@practicesoftwaretesting.com` e uma senha errada (ex.: `senhaErrada123`).
+  2. Informar o e-mail `ana.teste01@example.com` e uma senha errada.
   3. Clicar em **Login**.
 - **Resultado esperado:** O login é recusado e é exibida mensagem de credenciais inválidas. O usuário continua na tela de login.
 - **Resultado obtido:** _preencher na execução_
@@ -100,11 +119,12 @@
 - **Pré-condição:** Não estar logado.
 - **Passos:**
   1. Acessar a tela de login.
-  2. Informar um e-mail que não existe (ex.: `naoexiste@exemplo.com`) e qualquer senha.
+  2. Informar um e-mail que não existe (`jorge.teste@example.com`) e qualquer senha.
   3. Clicar em **Login**.
 - **Resultado esperado:** O login é recusado e é exibida mensagem de credenciais inválidas.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** O login foi recusado e o usuário continuou na tela de login, com a mensagem "Invalid email or password". A mensagem é genérica e não revela se o e-mail existe ou não, o que é uma boa prática de segurança.
+- **Evidências:** `CT06-01-login-preenchido.png`, `CT06-02-erro-credenciais-invalidas.png`
+- **Status:** Passou
 
 ## CT07 — Buscar produto pelo nome
 
@@ -150,3 +170,11 @@
 - **Resultado esperado:** O total da linha e o total geral são recalculados corretamente (preço unitário × 3).
 - **Resultado obtido:** _preencher na execução_
 - **Status:** Não executado
+
+---
+
+## Pontos a investigar
+
+1. **Tamanho mínimo da senha:** a lista de regras do formulário exige 8 caracteres, mas a mensagem de erro de campo vazio cita mínimo de 6. Testar o cadastro com uma senha de 6 ou 7 caracteres (com maiúscula, minúscula, número e símbolo) para ver se o sistema aceita ou recusa. Se aceitar, registrar como bug de inconsistência entre a regra exibida e a validação.
+2. **Comparar com a versão com bugs:** feito. No site normal, o menu e o perfil da conta "Ana Clara" exibem nome, sobrenome e cidade como foram cadastrados (`CT02-01-conta-ana-criada.png`), ao contrário do que ocorre na versão com bugs (BUG-001 a BUG-003).
+3. **Persistência dos dados de teste:** no dia seguinte ao cadastro, tentar logar com `ana.teste01@example.com`. Se a conta não existir mais, o site apaga dados periodicamente, e a automação deve criar um usuário novo a cada execução.
