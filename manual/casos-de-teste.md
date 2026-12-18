@@ -16,12 +16,12 @@
 | CT02 | Cadastro | Cadastro com e-mail já existente | Negativo | Alta | Passou |
 | CT03 | Cadastro | Cadastro com campos obrigatórios vazios | Negativo | Média | Passou |
 | CT04 | Login | Login com credenciais válidas | Positivo | Alta | Passou |
-| CT05 | Login | Login com senha incorreta | Negativo | Alta | Não executado |
+| CT05 | Login | Login com senha incorreta | Negativo | Alta | Passou |
 | CT06 | Login | Login com e-mail não cadastrado | Negativo | Média | Passou |
-| CT07 | Busca | Buscar produto pelo nome | Positivo | Média | Não executado |
-| CT08 | Carrinho | Adicionar produto ao carrinho | Positivo | Alta | Não executado |
-| CT09 | Carrinho | Remover produto do carrinho | Positivo | Média | Não executado |
-| CT10 | Carrinho | Alterar quantidade de um produto no carrinho | Positivo | Média | Não executado |
+| CT07 | Busca | Buscar produto pelo nome | Positivo | Média | Passou |
+| CT08 | Carrinho | Adicionar produto ao carrinho | Positivo | Alta | Passou |
+| CT09 | Carrinho | Remover produto do carrinho | Positivo | Média | Passou |
+| CT10 | Carrinho | Alterar quantidade de um produto no carrinho | Positivo | Média | Passou |
 
 ## Dados de teste
 
