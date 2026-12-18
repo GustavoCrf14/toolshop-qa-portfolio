@@ -153,7 +153,26 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Reprodução controlada:** Uma conta nova ("Ana Clara", `ana.teste01@example.com`) foi cadastrada e, em seguida, um segundo cadastro ("Bia Lima") foi tentado com o mesmo e-mail. O sistema recusou, com a mensagem "A customer with this email address already exists."
 - **Conclusão:** A validação de e-mail duplicado funciona. O comportamento inicial não se repetiu e foi descartado como bug. Explicações prováveis: (1) as duas janelas compartilhavam a sessão do navegador, então o login do Caio substituiu o token guardado e o perfil da janela do Pedro passou a carregar os dados do Caio, com o menu desatualizado; (2) a conta do Pedro, criada cerca de um dia antes, pode já não existir quando o Caio foi cadastrado.
 - **Lição para os próximos testes:** para ter duas sessões ao mesmo tempo, usar janela anônima ou outro perfil do navegador.
-- **Pendência:** confirmar, no dia seguinte, se o login com `ana.teste01@example.com` ainda funciona. Se não funcionar, o site apaga contas de teste periodicamente.
+
+- **Verificação de persistência (18/12/2026):** A conta "Carla Teste" (`carla.teste02@example.com`) funcionava às 23:21 de 17/12. Às 00:33 de 18/12, o login com o e-mail e a senha corretos foi recusado ("Invalid email or password"). Às 00:52, um novo cadastro com o mesmo e-mail (nome "larissa lopes") foi aceito e o login com ele funcionou. Como o site recusa e-mail repetido quando a conta existe (CT02), a conta anterior já não existia.
+- **Conclusão da pendência:** As contas de teste não são permanentes e podem sumir em poucas horas. O intervalo exato não foi medido. Isso reforça a explicação (2) da conclusão acima: a conta do Pedro já podia ter sido apagada quando o Caio foi cadastrado. Para a automação, cada execução deve criar um usuário novo, com e-mail único.
+
+<details>
+<summary>Evidências (3 prints)</summary>
+
+**Login recusado com a conta que existia na véspera**
+
+<img src="evidencias/INV-001-01-login-recusado-conta-sumiu.png" width="700" alt="Login recusado com a conta que existia na véspera">
+
+**Novo cadastro com o mesmo e-mail**
+
+<img src="evidencias/INV-001-02-recadastro-mesmo-email.png" width="700" alt="Novo cadastro com o mesmo e-mail">
+
+**Conta nova aceita (My account)**
+
+<img src="evidencias/INV-001-03-conta-nova-aceita.png" width="700" alt="Conta nova aceita (My account)">
+
+</details>
 
 ## Observações no site normal
 
