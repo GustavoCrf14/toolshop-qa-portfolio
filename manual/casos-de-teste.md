@@ -211,37 +211,58 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## CT07 — Buscar produto pelo nome
 
-- **Prioridade:** Média
-- **Pré-condição:** Estar na página inicial.
-- **Passos:**
-  1. Digitar no campo de busca o nome (ou parte do nome) de um produto visível na home.
-  2. Clicar em **Search**.
-- **Resultado esperado:** A lista exibe apenas produtos relacionados ao termo pesquisado, incluindo o produto buscado.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** Ao buscar "Thor Hammer", a página exibiu "Searched for: Thor Hammer" e "1 product found for 'Thor Hammer'", com o produto Thor Hammer ($11.14).
+- **Observação:** O produto buscado não aparecia entre os itens visíveis no print da home. A busca o encontrou mesmo assim.
+- **Status:** Passou
+
+<details>
+<summary>Evidências (2 prints)</summary>
+
+**Termo digitado no campo de busca**
+
+<img src="evidencias/CT07-01-termo-digitado.png" width="700" alt="Termo digitado no campo de busca">
+
+**Resultado da busca**
+
+<img src="evidencias/CT07-02-resultado-busca.png" width="700" alt="Resultado da busca">
+
+</details>
 
 ## CT08 — Adicionar produto ao carrinho
 
-- **Prioridade:** Alta
-- **Pré-condição:** Carrinho vazio.
-- **Passos:**
-  1. Na página inicial, clicar em um produto.
-  2. Na página do produto, clicar em **Add to cart**.
-  3. Abrir o carrinho pelo ícone no topo da página.
-- **Resultado esperado:** O produto aparece no carrinho com quantidade 1, preço unitário e total corretos.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** Na página do Thor Hammer ($11.14), o clique em **Add to cart** exibiu "Product added to shopping cart." e o ícone do carrinho passou a mostrar 1. No carrinho, o item aparece com Quantity 1, Price $11.14 e Total $11.14 (total geral $11.14).
+- **Status:** Passou
+
+<details>
+<summary>Evidências (3 prints)</summary>
+
+**Página do produto**
+
+<img src="evidencias/CT08-01-pagina-produto.png" width="700" alt="Página do produto">
+
+**Mensagem de produto adicionado**
+
+<img src="evidencias/CT08-02-produto-adicionado.png" width="700" alt="Mensagem de produto adicionado">
+
+**Carrinho com o produto**
+
+<img src="evidencias/CT08-03-carrinho-com-produto.png" width="700" alt="Carrinho com o produto">
+
+</details>
 
 ## CT09 — Remover produto do carrinho
 
-- **Prioridade:** Média
-- **Pré-condição:** Ter pelo menos um produto no carrinho (executar CT08).
-- **Passos:**
-  1. Abrir o carrinho.
-  2. Clicar no botão de remover do produto.
-- **Resultado esperado:** O produto é removido e o carrinho passa a exibir que está vazio, com total atualizado.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** Ao clicar no botão vermelho (X) do item, apareceu "Product deleted." e o carrinho passou a exibir "The cart is empty. Nothing to display.". O ícone do carrinho sumiu do menu.
+- **Status:** Passou
+
+<details>
+<summary>Evidências (1 print)</summary>
+
+**Carrinho vazio após remover o produto**
+
+<img src="evidencias/CT09-01-carrinho-vazio.png" width="700" alt="Carrinho vazio após remover o produto">
+
+</details>
 
 ## CT10 — Alterar quantidade de um produto no carrinho
 
