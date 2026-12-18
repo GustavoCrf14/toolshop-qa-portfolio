@@ -17,7 +17,7 @@ Portfólio de QA com **testes manuais**, **testes de API** e **testes automatiza
 
 | Frente | Quantidade | Pasta | Status |
 |---|---|---|---|
-| Testes manuais | 10 casos de teste + relatórios de bug | [`manual/`](manual/) | Casos escritos, execução em andamento |
+| Testes manuais | 10 casos de teste + relatórios de bug | [`manual/`](manual/) | 5 de 10 executados (todos passaram) |
 | Testes de API | 6 testes | [`api/`](api/) | Em breve |
 | Automação E2E (Playwright) | 5 testes | [`e2e/`](e2e/) | Em breve |
 
