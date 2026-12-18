@@ -276,15 +276,26 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## CT10 — Alterar quantidade de um produto no carrinho
 
-- **Prioridade:** Média
-- **Pré-condição:** Ter um produto no carrinho (executar CT08).
-- **Passos:**
-  1. Abrir o carrinho.
-  2. Alterar a quantidade do produto para 3.
-- **Resultado esperado:** O total da linha e o total geral são recalculados corretamente (preço unitário × 3).
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** Com a Combination Pliers ($14.15) no carrinho, a quantidade foi alterada de 1 para 3. A linha passou a mostrar $42.45 e, depois de sair do campo, o **Total** geral também passou a $42.45. O ícone do carrinho passou a mostrar 3.
+- **Observação:** Logo após digitar a quantidade, ainda com o campo em foco, a linha já mostrava $42.45, mas o Total geral continuava em $14.15. Ele só foi atualizado depois que o campo perdeu o foco. Não é defeito de cálculo, mas é um atraso que a automação deve considerar (esperar o total antes de verificar).
+- **Status:** Passou
 
+<details>
+<summary>Evidências (3 prints)</summary>
+
+**Carrinho com quantidade 1**
+
+<img src="evidencias/CT10-01-quantidade-1.png" width="700" alt="Carrinho com quantidade 1">
+
+**Quantidade 3: linha atualizada, total geral ainda pendente**
+
+<img src="evidencias/CT10-02-linha-atualizada-total-pendente.png" width="700" alt="Quantidade 3: linha atualizada, total geral ainda pendente">
+
+**Total geral atualizado**
+
+<img src="evidencias/CT10-03-total-atualizado.png" width="700" alt="Total geral atualizado">
+
+</details>
 ---
 
 ## Pontos a investigar
