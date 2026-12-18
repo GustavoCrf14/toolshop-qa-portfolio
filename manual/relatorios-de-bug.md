@@ -155,7 +155,7 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Lição para os próximos testes:** para ter duas sessões ao mesmo tempo, usar janela anônima ou outro perfil do navegador.
 - **Pendência:** confirmar, no dia seguinte, se o login com `ana.teste01@example.com` ainda funciona. Se não funcionar, o site apaga contas de teste periodicamente.
 
-- ## Observações no site normal
+ ## Observações no site normal
 
 ### OBS-001 — Mensagem de erro da senha cita mínimo de 6 caracteres, mas a regra exige 8
 
