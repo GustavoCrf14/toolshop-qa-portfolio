@@ -155,6 +155,31 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Lição para os próximos testes:** para ter duas sessões ao mesmo tempo, usar janela anônima ou outro perfil do navegador.
 - **Pendência:** confirmar, no dia seguinte, se o login com `ana.teste01@example.com` ainda funciona. Se não funcionar, o site apaga contas de teste periodicamente.
 
+- ## Observações no site normal
+
+### OBS-001 — Mensagem de erro da senha cita mínimo de 6 caracteres, mas a regra exige 8
+
+- **Ambiente:** practicesoftwaretesting.com (site normal) | 17/12/2026 | Chrome 158.0.8127.108 | Windows
+- **Severidade:** Baixa (texto da mensagem; a validação funciona)
+- **Funcionalidade:** Cadastro
+- **Passos para reproduzir:**
+  1. Acessar a tela de cadastro e preencher os campos com dados válidos.
+  2. Informar uma senha de 7 caracteres com maiúscula, minúscula, número e símbolo.
+  3. Observar a lista de regras abaixo do campo e clicar em **Register**.
+- **Resultado atual:** A regra "Be at least 8 characters long" fica sem marcação, o campo fica vermelho e a mensagem "Password must be minimal 6 characters long." aparece. O cadastro não é concluído.
+- **Resultado esperado:** A mensagem de erro deve citar o mesmo mínimo da regra exibida (8 caracteres).
+- **Observação:** O site recusa corretamente a senha de 7 caracteres, então a validação de tamanho funciona. A inconsistência está só no texto da mensagem (6 contra 8), o que pode confundir o usuário.
+- **Evidência:** prints abaixo.
+
+<details>
+<summary>Evidências (1 print)</summary>
+
+**Senha de 7 caracteres recusada com mensagem citando mínimo de 6**
+
+<img src="evidencias/OBS-001-senha-7-caracteres-recusada.png" width="700" alt="Senha de 7 caracteres recusada com mensagem citando mínimo de 6">
+
+</details>
+
 ---
 
 ## Modelo de relatório
