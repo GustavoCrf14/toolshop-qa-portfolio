@@ -2,8 +2,8 @@
 
 Defeitos encontrados durante a exploração do Toolshop.
 
-**Ambiente:** with-bugs.practicesoftwaretesting.com | Chrome (preencher a versão) | Windows
-**Data da exploração:** 16/12/2026
+- **Ambiente:** with-bugs.practicesoftwaretesting.com | Chrome 158.0.8127.108 (versão oficial, 64 bits) | Windows
+- **Data da exploração:** 16/12/2026
 
 ## Resumo
 
@@ -16,7 +16,7 @@ Defeitos encontrados durante a exploração do Toolshop.
 
 Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadastros distintos).
 
-## Dados usados no cadastro
+## Dados usados no cadastro (BUG-001 a BUG-004)
 
 | Campo | Cadastro 1 | Cadastro 2 |
 |---|---|---|
@@ -48,7 +48,29 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
   5. Acessar **My account > Profile**.
 - **Resultado atual:** **First Name** exibe "Valentina" e **Last Name** exibe "Yasmin".
 - **Resultado esperado:** **First Name** = "Yasmin" e **Last Name** = "Valentina", como informado no cadastro.
-- **Evidência:** `evidencias/BUG-001-nome-sobrenome-invertidos.png` (comparar com `CT01-03-formulario-preenchido.png`)
+- **Comparação:** No site normal, o perfil da conta "Ana Clara" exibe nome e sobrenome na ordem cadastrada (`evidencias/CT02-01-conta-ana-criada.png`).
+- **Evidência:** prints abaixo.
+
+<details>
+<summary>Evidências (4 prints)</summary>
+
+**Conta 1: dados informados no cadastro**
+
+<img src="evidencias/BUG-001-conta1-dados-informados.png" width="700" alt="Conta 1: dados informados no cadastro">
+
+**Conta 1: perfil exibido (nome e sobrenome invertidos, City not found)**
+
+<img src="evidencias/BUG-001-conta1-perfil.png" width="700" alt="Conta 1: perfil exibido (nome e sobrenome invertidos, City not found)">
+
+**Conta 2: perfil exibido**
+
+<img src="evidencias/BUG-001-nome-sobrenome-invertidos.png" width="700" alt="Conta 2: perfil exibido">
+
+**Comparação no site normal: perfil correto**
+
+<img src="evidencias/CT02-01-conta-ana-criada.png" width="700" alt="Comparação no site normal: perfil correto">
+
+</details>
 
 ### BUG-002 — Cidade informada no cadastro aparece como "City not found" no perfil
 
@@ -63,7 +85,8 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Resultado atual:** O campo **City** exibe "City not found".
 - **Resultado esperado:** O campo **City** exibe a cidade informada no cadastro.
 - **Observação:** O problema ocorre tanto com "Manhuaçu" (com cedilha) quanto com "Manhuacu" (sem acento), portanto não está ligado a caracteres especiais.
-- **Evidência:** `evidencias/BUG-002-cidade-nao-encontrada.png`
+- **Comparação:** No site normal, a cidade cadastrada aparece corretamente no perfil (`evidencias/CT02-01-conta-ana-criada.png`).
+- **Evidência:** os mesmos prints de perfil do BUG-001 (campo City).
 
 ### BUG-003 — Menu superior exibe "User Data not found" em vez do nome do usuário logado
 
@@ -77,7 +100,21 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
   3. Acessar **Profile** e observar o menu novamente.
 - **Resultado atual:** O menu exibe "User Data not found".
 - **Resultado esperado:** O menu exibe o nome do usuário logado.
-- **Evidência:** `evidencias/BUG-003-user-data-not-found.png`
+- **Comparação:** No site normal, o menu exibe o nome do usuário logado (`evidencias/CT04-03-conta-apos-login.png`).
+- **Evidência:** prints abaixo.
+
+<details>
+<summary>Evidências (2 prints)</summary>
+
+**Menu exibindo User Data not found**
+
+<img src="evidencias/BUG-003-user-data-not-found.png" width="700" alt="Menu exibindo User Data not found">
+
+**Comparação no site normal: menu com o nome do usuário**
+
+<img src="evidencias/CT04-03-conta-apos-login.png" width="700" alt="Comparação no site normal: menu com o nome do usuário">
+
+</details>
 
 ### BUG-004 — Rótulos "Country" e "State" estão trocados no formulário de cadastro
 
@@ -91,7 +128,32 @@ Os bugs 001, 002 e 003 foram reproduzidos em duas contas diferentes (dois cadast
 - **Resultado atual:** O rótulo **Country** fica sobre um campo de texto com a dica "Your state \*", e o rótulo **State** fica sobre uma lista com a dica "Select your country \*". Ao abrir a lista rotulada **State**, ela exibe países (Bahamas, Bahrain, Brazil...). Seguindo os rótulos, o usuário digita o país no campo de estado e escolhe o estado na lista de países.
 - **Resultado esperado:** O rótulo **Country** acompanha a lista de países e o rótulo **State** acompanha o campo de texto do estado.
 - **Observação:** No perfil, os valores aparecem nos campos corretos (State = "Centro", Country = "BR"), o que indica que o erro está nos rótulos do formulário de cadastro.
-- **Evidência:** `evidencias/BUG-004-country-state-trocados.png` e `evidencias/BUG-004-lista-paises-no-campo-state.png`
+- **Evidência:** prints abaixo.
+
+<details>
+<summary>Evidências (2 prints)</summary>
+
+**Formulário com os rótulos Country e State trocados**
+
+<img src="evidencias/BUG-004-country-state-trocados.png" width="700" alt="Formulário com os rótulos Country e State trocados">
+
+**Lista rotulada State exibindo países**
+
+<img src="evidencias/BUG-004-lista-paises-no-campo-state.png" width="700" alt="Lista rotulada State exibindo países">
+
+</details>
+
+## Investigações sem bug confirmado
+
+### INV-001 — Cadastro com e-mail existente pareceu sobrescrever a conta (não reproduzido)
+
+- **Ambiente:** practicesoftwaretesting.com (site normal) | 17/12/2026
+- **O que foi observado:** Com o usuário "Pedro Henrique" (`pedro.teste@example.com`) logado em uma janela, um cadastro feito em outra janela do mesmo navegador, usando o mesmo e-mail, foi aceito. Depois disso, o perfil exibido na janela do Pedro mostrava os dados do novo cadastro (Caio Almeida), enquanto o menu continuava com o nome "Pedro Henrique".
+- **Hipótese inicial:** o sistema aceita e-mail duplicado e sobrescreve a conta existente.
+- **Reprodução controlada:** Uma conta nova ("Ana Clara", `ana.teste01@example.com`) foi cadastrada e, em seguida, um segundo cadastro ("Bia Lima") foi tentado com o mesmo e-mail. O sistema recusou, com a mensagem "A customer with this email address already exists."
+- **Conclusão:** A validação de e-mail duplicado funciona. O comportamento inicial não se repetiu e foi descartado como bug. Explicações prováveis: (1) as duas janelas compartilhavam a sessão do navegador, então o login do Caio substituiu o token guardado e o perfil da janela do Pedro passou a carregar os dados do Caio, com o menu desatualizado; (2) a conta do Pedro, criada cerca de um dia antes, pode já não existir quando o Caio foi cadastrado.
+- **Lição para os próximos testes:** para ter duas sessões ao mesmo tempo, usar janela anônima ou outro perfil do navegador.
+- **Pendência:** confirmar, no dia seguinte, se o login com `ana.teste01@example.com` ainda funciona. Se não funcionar, o site apaga contas de teste periodicamente.
 
 ---
 
