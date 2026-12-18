@@ -171,16 +171,26 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## CT05 — Login com senha incorreta
 
-- **Resultado obtido:** O login foi recusado e o usuário continuou na tela de login, com a mensagem "Invalid email or password" abaixo do botão **Login**.
+- **Pré-condição:** Usuário cadastrado imediatamente antes do teste (`carla.teste02@example.com`), com login confirmado e sessão encerrada (**Sign out**). Não estar logado.
+- **Passos:**
+  1. Acessar a tela de login.
+  2. Informar o e-mail `carla.teste02@example.com` e uma senha errada.
+  3. Clicar em **Login**.
+- **Resultado esperado:** O login é recusado e é exibida mensagem de credenciais inválidas. O usuário continua na tela de login.
+- **Resultado obtido:** Antes do teste, o login com a senha correta funcionou e levou à página **My account**. Depois do **Sign out**, o login com senha errada foi recusado, o usuário continuou na tela de login e a mensagem "Invalid email or password" apareceu abaixo do botão **Login**.
 - **Observação:** A mensagem é a mesma do CT06 (e-mail não cadastrado). Ela não revela se o e-mail existe, o que é uma boa prática de segurança.
 - **Status:** Passou
 
 <details>
-<summary>Evidências (1 print)</summary>
+<summary>Evidências (2 prints)</summary>
+
+**Login com a senha correta (conta existe)**
+
+<img src="evidencias/CT05-01-login-senha-correta.png" width="700" alt="Login com a senha correta (conta existe)">
 
 **Mensagem: Invalid email or password (senha incorreta)**
 
-<img src="evidencias/CT05-01-erro-senha-incorreta.png" width="700" alt="Mensagem: Invalid email or password (senha incorreta)">
+<img src="evidencias/CT05-02-erro-senha-incorreta.png" width="700" alt="Mensagem: Invalid email or password (senha incorreta)">
 
 </details>
 
