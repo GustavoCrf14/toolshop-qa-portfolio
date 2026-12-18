@@ -171,15 +171,18 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## CT05 — Login com senha incorreta
 
-- **Prioridade:** Alta
-- **Pré-condição:** Usuário `ana.teste01@example.com` cadastrado (CT02). Não estar logado.
-- **Passos:**
-  1. Acessar a tela de login.
-  2. Informar o e-mail `ana.teste01@example.com` e uma senha errada.
-  3. Clicar em **Login**.
-- **Resultado esperado:** O login é recusado e é exibida mensagem de credenciais inválidas. O usuário continua na tela de login.
-- **Resultado obtido:** _preencher na execução_
-- **Status:** Não executado
+- **Resultado obtido:** O login foi recusado e o usuário continuou na tela de login, com a mensagem "Invalid email or password" abaixo do botão **Login**.
+- **Observação:** A mensagem é a mesma do CT06 (e-mail não cadastrado). Ela não revela se o e-mail existe, o que é uma boa prática de segurança.
+- **Status:** Passou
+
+<details>
+<summary>Evidências (1 print)</summary>
+
+**Mensagem: Invalid email or password (senha incorreta)**
+
+<img src="evidencias/CT05-01-erro-senha-incorreta.png" width="700" alt="Mensagem: Invalid email or password (senha incorreta)">
+
+</details>
 
 ## CT06 — Login com e-mail não cadastrado
 
