@@ -171,6 +171,7 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## CT05 — Login com senha incorreta
 
+- **Prioridade:** Alta
 - **Pré-condição:** Usuário cadastrado imediatamente antes do teste (`carla.teste02@example.com`), com login confirmado e sessão encerrada (**Sign out**). Não estar logado.
 - **Passos:**
   1. Acessar a tela de login.
@@ -221,6 +222,13 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## CT07 — Buscar produto pelo nome
 
+- **Prioridade:** Média
+- **Pré-condição:** Estar na página inicial.
+- **Passos:**
+  1. Digitar no campo de busca o nome (ou parte do nome) de um produto.
+  2. Clicar em **Search**.
+- **Resultado esperado:** A lista exibe apenas produtos relacionados ao termo pesquisado, incluindo o produto buscado.
+
 - **Resultado obtido:** Ao buscar "Thor Hammer", a página exibiu "Searched for: Thor Hammer" e "1 product found for 'Thor Hammer'", com o produto Thor Hammer ($11.14).
 - **Observação:** O produto buscado não aparecia entre os itens visíveis no print da home. A busca o encontrou mesmo assim.
 - **Status:** Passou
@@ -239,6 +247,14 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 </details>
 
 ## CT08 — Adicionar produto ao carrinho
+
+- **Prioridade:** Alta
+- **Pré-condição:** Carrinho vazio.
+- **Passos:**
+  1. Na página inicial, clicar em um produto.
+  2. Na página do produto, clicar em **Add to cart**.
+  3. Abrir o carrinho pelo ícone no topo da página.
+- **Resultado esperado:** O produto aparece no carrinho com quantidade 1, preço unitário e total corretos.
 
 - **Resultado obtido:** Na página do Thor Hammer ($11.14), o clique em **Add to cart** exibiu "Product added to shopping cart." e o ícone do carrinho passou a mostrar 1. No carrinho, o item aparece com Quantity 1, Price $11.14 e Total $11.14 (total geral $11.14).
 - **Status:** Passou
@@ -262,6 +278,13 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## CT09 — Remover produto do carrinho
 
+- **Prioridade:** Média
+- **Pré-condição:** Ter pelo menos um produto no carrinho (executar CT08).
+- **Passos:**
+  1. Abrir o carrinho.
+  2. Clicar no botão de remover do produto.
+- **Resultado esperado:** O produto é removido e o carrinho passa a exibir que está vazio, com total atualizado.
+
 - **Resultado obtido:** Ao clicar no botão vermelho (X) do item, apareceu "Product deleted." e o carrinho passou a exibir "The cart is empty. Nothing to display.". O ícone do carrinho sumiu do menu.
 - **Status:** Passou
 
@@ -275,6 +298,13 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 </details>
 
 ## CT10 — Alterar quantidade de um produto no carrinho
+
+- **Prioridade:** Média
+- **Pré-condição:** Ter um produto no carrinho (executar CT08).
+- **Passos:**
+  1. Abrir o carrinho.
+  2. Alterar a quantidade do produto para 3.
+- **Resultado esperado:** O total da linha e o total geral são recalculados corretamente (preço unitário × 3).
 
 - **Resultado obtido:** Com a Combination Pliers ($14.15) no carrinho, a quantidade foi alterada de 1 para 3. A linha passou a mostrar $42.45 e, depois de sair do campo, o **Total** geral também passou a $42.45. O ícone do carrinho passou a mostrar 3.
 - **Observação:** Logo após digitar a quantidade, ainda com o campo em foco, a linha já mostrava $42.45, mas o Total geral continuava em $14.15. Ele só foi atualizado depois que o campo perdeu o foco. Não é defeito de cálculo, mas é um atraso que a automação deve considerar (esperar o total antes de verificar).
