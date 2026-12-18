@@ -53,7 +53,7 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
   5. Informar uma senha que atenda às regras exibidas abaixo do campo.
   6. Clicar em **Register**.
 - **Resultado esperado:** Conta criada com sucesso e usuário direcionado para a tela de login.
-- **Resultado obtido:** A primeira tentativa, com a senha `12345Teste#`, foi recusada com a mensagem de que a senha apareceu em um vazamento de dados e que é preciso escolher outra. Com uma senha diferente, o cadastro foi aceito. A conta foi criada, o que foi confirmado pelo login no CT04.
+- **Resultado obtido:** A primeira tentativa, com a senha `com uma senha comum, que consta em vazamentos,`, foi recusada com a mensagem de que a senha apareceu em um vazamento de dados e que é preciso escolher outra. Com uma senha diferente, o cadastro foi aceito. A conta foi criada, o que foi confirmado pelo login no CT04.
 - **Observação:** O print do redirecionamento para a tela de login logo após o cadastro não foi capturado.
 - **Status:** Passou
 
@@ -330,6 +330,6 @@ First name, Last name, Date of birth (AAAA-MM-DD), Country (lista), Postal code,
 
 ## Pontos a investigar
 
-1. **Tamanho mínimo da senha:** a lista de regras do formulário exige 8 caracteres, mas a mensagem de erro de campo vazio cita mínimo de 6. Testar o cadastro com uma senha de 6 ou 7 caracteres (com maiúscula, minúscula, número e símbolo) para ver se o sistema aceita ou recusa. Se aceitar, registrar como bug de inconsistência entre a regra exibida e a validação.
+1. **Tamanho mínimo da senha:** testado em 17/12/2026. Uma senha de 7 caracteres (com maiúscula, minúscula, número e símbolo) foi recusada, então a validação exige 8 caracteres, como a lista de regras informa. A mensagem de erro, porém, cita mínimo de 6. Registrado como OBS-001 em [relatorios-de-bug.md](relatorios-de-bug.md).
 2. **Comparar com a versão com bugs:** feito. No site normal, o menu e o perfil da conta "Ana Clara" exibem nome, sobrenome e cidade como foram cadastrados (`CT02-01-conta-ana-criada.png`), ao contrário do que ocorre na versão com bugs (BUG-001 a BUG-003).
 3. **Persistência dos dados de teste:** no dia seguinte ao cadastro, tentar logar com `ana.teste01@example.com`. Se a conta não existir mais, o site apaga dados periodicamente, e a automação deve criar um usuário novo a cada execução.
