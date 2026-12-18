@@ -25,6 +25,10 @@ Portfólio de QA com **testes manuais**, **testes de API** e **testes automatiza
 
 **Fora do escopo:** checkout com pagamento, área administrativa, performance, segurança e testes em múltiplos navegadores.
 
+## Observações sobre o ambiente de teste
+
+O Toolshop é um ambiente público de demonstração, e as contas criadas nos testes podem deixar de existir em poucas horas (ver INV-001 em [manual/relatorios-de-bug.md](manual/relatorios-de-bug.md)). Por isso, a automação cria um usuário novo, com e-mail único, a cada execução, e nenhum teste depende de uma conta criada antes.
+
 ## Tecnologias
 
 - Playwright + TypeScript (E2E e API)
